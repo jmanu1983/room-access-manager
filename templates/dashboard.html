@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Room Access Manager — Outlook + AEOS</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <script src="https://cdn.socket.io/4.7.5/socket.io.min.js"></script>
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <h1>Room Access Manager</h1>
+            <p class="subtitle">Microsoft Graph + AEOS SOAP — Accès physique automatisé par calendrier Outlook</p>
+            <div class="status-indicator">
+                <span id="ws-status" class="dot offline"></span>
+                <span id="ws-label">Connexion…</span>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- KPI Cards -->
+        <section class="kpi-row">
+            <div class="kpi-card">
+                <div class="kpi-value" id="kpi-rooms">--</div>
+                <div class="kpi-label">Salles configurées</div>
+            </div>
+            <div class="kpi-card">
+                <div class="kpi-value" id="kpi-active">--</div>
+                <div class="kpi-label">Accès actifs</div>
+            </div>
+            <div class="kpi-card">
+                <div class="kpi-value" id="kpi-upcoming">--</div>
+                <div class="kpi-label">Réunions à venir (24h)</div>
+            </div>
+            <div class="kpi-card">
+                <div class="kpi-value" id="kpi-status">--</div>
+                <div class="kpi-label">État Graph + AEOS</div>
+            </div>
+        </section>
+
+        <div class="grid-2col">
+            <!-- Active Grants -->
+            <section class="card">
+                <h2>Accès actifs (AEOS VisitorAdd)</h2>
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Participant</th>
+                                <th>Salle</th>
+                                <th>CarrierId AEOS</th>
+                                <th>Fin prévue</th>
+                            </tr>
+                        </thead>
+                        <tbody id="active-body"></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Upcoming Bookings -->
+            <section class="card">
+                <h2>Réunions à venir (Graph calendarView)</h2>
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Heure</th>
+                                <th>Sujet</th>
+                                <th>Salle</th>
+                                <th>Organisateur</th>
+                                <th>Participants</th>
+                            </tr>
+                        </thead>
+                        <tbody id="upcoming-body"></tbody>
+                    </table>
+                </div>
+            </section>
+        </div>
+
+        <!-- Rooms -->
+        <section class="card">
+            <h2>Salles de réunion</h2>
+            <div id="room-grid" class="door-grid"></div>
+        </section>
+
+        <!-- Sync Log -->
+        <section class="card">
+            <h2>Journal de synchronisation</h2>
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Heure</th>
+                            <th>Action</th>
+                            <th>Détails</th>
+                        </tr>
+                    </thead>
+                    <tbody id="sync-log-body"></tbody>
+                </table>
+            </div>
+            <button id="btn-sync" class="btn-primary" onclick="forceSync()">
+                Synchroniser maintenant
+            </button>
+        </section>
+    </main>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>

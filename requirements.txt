@@ -1,0 +1,6 @@
+flask
+flask-socketio
+zeep
+requests
+msal
+python-dotenv
